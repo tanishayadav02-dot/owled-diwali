@@ -4,7 +4,7 @@ A 9:16 globe flyover of a trip list: planes fly arcs, cars follow roads, countri
 
 ## Change the trips
 
-1. Edit `trips.json`: places (name, country, lat, lon), then the legs in order as `[place, "plane" | "car"]`. A car leg can take extra `[lon, lat]` points to steer its road.
+1. Edit `trips.json`: places (name, country, lat, lon), then the legs in order as `[place, "plane" | "car" | "bus"]`. A car or bus leg can take extra `[lon, lat]` points to steer its road.
 2. Rebuild the data: `python3 src/build_routes.py NE_DIR trips.json data.js`
 3. Watch it: `python3 -m http.server`, then open `/travel-map/`
 4. Export: `node src/render.js out.mp4 60` (needs Playwright and ffmpeg)

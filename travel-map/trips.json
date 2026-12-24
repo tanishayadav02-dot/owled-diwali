@@ -3,6 +3,8 @@
   "places": {
     "blr": { "name": "Bengaluru", "country": "IN", "lat": 12.97, "lon": 77.59 },
     "bho": { "name": "Bhopal", "country": "IN", "lat": 23.26, "lon": 77.41 },
+    "del": { "name": "Delhi", "country": "IN", "lat": 28.61, "lon": 77.21 },
+    "hyd": { "name": "Hyderabad", "country": "IN", "lat": 17.39, "lon": 78.49 },
     "goa": { "name": "Goa", "country": "IN", "lat": 15.49, "lon": 73.83 },
     "han": { "name": "Hanoi", "country": "VN", "lat": 21.03, "lon": 105.85 },
     "pqc": { "name": "Phu Quoc Island", "country": "VN", "lat": 10.22, "lon": 103.96 },
@@ -13,14 +15,15 @@
     "luh": { "name": "Ludhiana", "country": "IN", "lat": 30.90, "lon": 75.86 },
     "ixc": { "name": "Chandigarh", "country": "IN", "lat": 30.73, "lon": 76.78 }
   },
-  "start": "blr",
+  "start": "bho",
   "legs": [
-    ["bho", "plane"], ["blr", "plane"], ["goa", "plane"], ["blr", "plane"],
-    ["han", "plane"], ["pqc", "plane"], ["blr", "plane"],
-    ["crg", "car", [[76.64, 12.30], [76.29, 12.30], [75.96, 12.46]]],
-    ["blr", "car"], ["tn", "car", [[78.21, 12.52], [78.15, 11.66], [78.60, 11.60]]],
-    ["blr", "car"], ["pud", "car", [[78.21, 12.52], [78.79, 12.31], [79.07, 12.23], [79.42, 12.25], [79.65, 12.23]]],
-    ["blr", "car"], ["goa", "car"], ["atq", "car"], ["blr", "car"],
-    ["luh", "plane"], ["ixc", "car"], ["blr", "plane"]
+    ["blr", "plane"], ["goa", "plane"], ["blr", "plane"], ["del", "plane"],
+    ["han", "plane"], ["pqc", "plane"], ["del", "plane"], ["blr", "plane"],
+    ["crg", "bus", [[76.64, 12.30], [76.29, 12.30], [75.96, 12.46]]], ["blr", "bus"],
+    ["del", "plane"], ["atq", "plane"], ["luh", "car"], ["ixc", "car"],
+    ["hyd", "plane"], ["blr", "plane"],
+    ["tn", "car", [[78.21, 12.52], [78.15, 11.66], [78.60, 11.60]]], ["blr", "car"],
+    ["pud", "car", [[78.21, 12.52], [78.79, 12.31], [79.07, 12.23], [79.42, 12.25], [79.65, 12.23]]], ["blr", "car"],
+    ["goa", "bus"], ["blr", "bus"]
   ]
 }

@@ -1,7 +1,7 @@
 /* Globe flyover. Every frame is a pure function of time: MAP.draw(t). */
 (async () => {
 const D = window.DATA, W = 1080, H = 1920, REGION = [66, 5, 110, 36];
-const LINE = ['#4aa8ff', '#ff9d2e', '#ff4fb0', '#35e0c0', '#ff4747', '#b9ee3f', '#7a5cff', '#ffe03a', '#ff7a45', '#d45cff', '#3fd2ff'];
+const LINE = ['#4aa8ff', '#ff9d2e', '#ff4fb0', '#35e0c0', '#ff4747', '#b9ee3f', '#7a5cff', '#ffe03a', '#ff7a45', '#d45cff', '#3fd2ff', '#ffffff', '#5dff8f', '#ffb3d1', '#c6ff00', '#ff9e80', '#9fe8ff'];
 const CREDIT = 'Imagery: NASA Blue Marble · © ESA WorldCover 2021, modified Copernicus Sentinel data';
 
 /* ── maths ── */
@@ -30,7 +30,7 @@ for (const L of D.legs) {
     }
   } else { L.pts = L.path.map(p => vec(...p)); L.ground = L.pts; }
   L.cum = [0]; for (let i = 1; i < L.pts.length; i++) L.cum.push(L.cum[i - 1] + len(add(L.pts[i], L.pts[i - 1], -1)));
-  const pair = L.mode === 'car' ? [L.from, L.to].sort().join() : L.from + L.to + 'p';
+  const pair = L.mode !== 'plane' ? [L.from, L.to].sort().join() + L.mode : L.from + L.to + 'p';
   L.repeat = pair in colourOf; L.col = colourOf[pair] ??= LINE[nCol++ % LINE.length];
   L.t0 = T; L.t1 = T + clamp(.8 + th * 1.5, .9, 1.7); L.km1 = L.km;
   const abroad = P[L.to].country !== P[L.from].country;
@@ -172,6 +172,14 @@ function carShape(shadow) {
   both(s => { x.beginPath(); x.moveTo(s * 20, -15); x.lineTo(s * 16.5, -4); x.lineTo(s * 16.5, 24); x.lineTo(s * 20, 32); x.fill(); f('#fff3c4'); rr(s * 15 - 4.5, -49, 9, 5, 2); f('#1d2733'); });
   f('#ee3b30'); rr(-14.5, -6, 29, 32, 5); f('rgba(255,255,255,.22)'); rr(-12, -4, 7, 28, 3);
 }
+function busShape(shadow) {                  // longer and boxier than the car, with roof units
+  const f = c => { x.fillStyle = shadow ? '#000' : c; }, rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
+  both(s => { f('#15171b'); rr(s * 19 - 3.5, -40, 7, 15, 2); rr(s * 19 - 3.5, 22, 7, 15, 2); rr(s * 23 - 2, -52, 4, 8, 1.5); });
+  const g = x.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, '#ffd34d'); g.addColorStop(.5, '#ffb81c'); g.addColorStop(1, '#c98200');
+  f(g); rr(-20, -60, 40, 120, 7); if (shadow) return;
+  f('#1d2733'); rr(-17, -58, 34, 9, 3); rr(-14, 54, 28, 4, 1.5); both(s => rr(s * 18.2 - 1.3, -44, 2.6, 94, 1));
+  f('#fff6df'); rr(-13.5, -44, 27, 94, 4); f('#c9ced6'); rr(-9, -34, 18, 20, 3); rr(-9, 16, 18, 20, 3); f('#8d96a3'); for (const y of [-29, -24, -19, 21, 26, 31]) rr(-6, y, 12, 1.8, .9); f('#ffb81c'); rr(-13.5, -4, 27, 9, 0);
+}
 function sprite(cam, q, fwd, size, shape, alpha, shadow) {
   const n = nrm(q), f = nrm(add(fwd, n, -dot(fwd, n))), r = cross(f, n), e = .004 * cam.d, o = project(cam, q), a = project(cam, add(q, f, e)), b = project(cam, add(q, r, e)); if (!o || !a || !b || o.hid) return;
   const k = size / 100 / Math.max(Math.hypot(a.x - o.x, a.y - o.y), Math.hypot(b.x - o.x, b.y - o.y));
@@ -219,21 +227,17 @@ function draw(t) {
   for (const s of stops) { const k = (t - s.t) / .55; if (k <= 0 || k >= 1) continue; const p = project(cam, P[s.id].v); if (!p || p.hid) continue; x.globalAlpha = 1 - k; x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(p.x, p.y, 10 + 46 * k, 0, 7); x.stroke(); x.globalAlpha = 1; }
 
   if (live) {                                // vehicle
-    const L = live, s = prog(L, t), A = at(L, s), h = L.mode === 'car' ? .03 : .01, f = add(at(L, clamp(s + h)).p, at(L, clamp(s - h)).p, -1);
+    const L = live, s = prog(L, t), A = at(L, s), h = L.mode !== 'plane' ? .03 : .01, f = add(at(L, clamp(s + h)).p, at(L, clamp(s - h)).p, -1);
     const a = ss(L.t0, L.t0 + .14, t) * (1 - ss(L.t1 + .02, L.t1 + .22, t)), k = mix(.6, 1, a);
+    const shape = L.mode === 'bus' ? busShape : carShape;
     if (L.mode === 'plane') { sprite(cam, nrm(A.p), f, 135 * k, planeShape, .3 * a, true); sprite(cam, A.p, f, 150 * k, planeShape, a); }
-    else { sprite(cam, add(A.p, cam.X, .003 * cam.d), f, 92 * k, carShape, .4 * a, true); sprite(cam, A.p, f, 90 * k, carShape, a); }
+    else { sprite(cam, add(A.p, cam.X, .003 * cam.d), f, 92 * k, shape, .4 * a, true); sprite(cam, A.p, f, 90 * k, shape, a); }
   }
 
   const lab = {};                            // place labels
   stops.forEach((s, i) => { const L = D.legs[i], P0 = D.legs[i - 1], a = inn(t, P0 ? P0.t0 + .1 : s.t, L ? mix(L.t0, L.t1, .5) : OUT + .5); if (a > (lab[s.id]?.a || 0)) lab[s.id] = { a, below: s.below }; });
   for (const id in lab) { const p = project(cam, P[id].v); if (p && !p.hid) label(id, p.x, p.y + (lab[id].below ? 86 : -26), lab[id].a); }
   for (const s of stops) { const k = t - s.t; if (!s.km || k < 0 || k > .8) continue; const p = project(cam, P[s.id].v); if (!p) continue; font(700, 32); x.globalAlpha = inn(k, 0, .8, .2); x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 8; x.fillStyle = '#fff'; x.fillText('+' + fmt(s.km) + ' km', p.x, p.y + (s.below ? 118 : 58) - 14 * ss(0, .3, k)); x.shadowBlur = 0; x.globalAlpha = 1; }
-
-  isos.forEach((c, i) => {                   // visit counters
-    const h = stops.filter(s => P[s.id].country === c && s.t <= t); if (!h.length) return; const last = h.at(-1).t, pop = 1 + .22 * inn(t, last, last + .35, .16);
-    x.save(); x.globalAlpha = ss(0, .3, t - h[0].t); x.translate(64, 236 + i * 58); x.scale(pop, pop); flag(c, 0, -18, 36); font(700, 32); x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillText('×' + h.length, 68, 1); x.restore(); x.globalAlpha = 1;
-  });
 
   if (end > 0) {                             // end card
     for (const id in P) { const s = slots[id], p = project(cam, P[id].v); if (!s || !p || p.hid) continue; const lx = p.x + s.dx, ly = p.y + s.dy; if (s.far) { x.globalAlpha = end * .75; x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(clamp(p.x, lx - s.w / 2, lx + s.w / 2), clamp(p.y, ly - s.h, ly)); x.stroke(); } label(id, lx, ly, end, 21, false); }

@@ -9,6 +9,6 @@ const root = path.join(__dirname, '..'), a = process.argv.slice(2);
   if (a[0] === '--stills') { const p = await open(); console.log('duration', await p.evaluate('MAP.duration')); fs.mkdirSync(a[1], { recursive: true }); let i = 0; for (const t of a.slice(2)) await grab(p, +t, `${a[1]}/${String(i++).padStart(3, '0')}.jpg`); process.exit(); }
   const fps = +a[1] || 30, k = +a[2] || 4, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'map-')), ps = await Promise.all(Array.from({ length: k }, open)), n = Math.round(await ps[0].evaluate('MAP.duration') * fps); let i = 0;
   await Promise.all(ps.map(async p => { while (i < n) { const j = i++; await grab(p, j / fps, `${dir}/${String(j).padStart(5, '0')}.jpg`); if (j % 100 === 0) console.log(j, '/', n); } }));
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', fps, '-i', `${dir}/%05d.jpg`, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a[0]], { stdio: 'inherit' });
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', fps, '-i', `${dir}/%05d.jpg`, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', a[0]], { stdio: 'inherit' });
   fs.rmSync(dir, { recursive: true }); process.exit(r.status);
 })();
