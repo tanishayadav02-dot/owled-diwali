@@ -1,0 +1,26 @@
+{
+  "countries": { "IN": "India", "VN": "Vietnam" },
+  "places": {
+    "blr": { "name": "Bengaluru", "country": "IN", "lat": 12.97, "lon": 77.59 },
+    "bho": { "name": "Bhopal", "country": "IN", "lat": 23.26, "lon": 77.41 },
+    "goa": { "name": "Goa", "country": "IN", "lat": 15.49, "lon": 73.83 },
+    "han": { "name": "Hanoi", "country": "VN", "lat": 21.03, "lon": 105.85 },
+    "pqc": { "name": "Phu Quoc Island", "country": "VN", "lat": 10.22, "lon": 103.96 },
+    "crg": { "name": "Coorg", "country": "IN", "lat": 12.42, "lon": 75.74 },
+    "tn":  { "name": "Tamil Nadu", "country": "IN", "lat": 11.13, "lon": 78.66 },
+    "pud": { "name": "Puducherry", "country": "IN", "lat": 11.93, "lon": 79.82 },
+    "atq": { "name": "Amritsar", "country": "IN", "lat": 31.63, "lon": 74.87 },
+    "luh": { "name": "Ludhiana", "country": "IN", "lat": 30.90, "lon": 75.86 },
+    "ixc": { "name": "Chandigarh", "country": "IN", "lat": 30.73, "lon": 76.78 }
+  },
+  "start": "blr",
+  "legs": [
+    ["bho", "plane"], ["blr", "plane"], ["goa", "plane"], ["blr", "plane"],
+    ["han", "plane"], ["pqc", "plane"], ["blr", "plane"],
+    ["crg", "car", [[76.64, 12.30], [76.29, 12.30], [75.96, 12.46]]],
+    ["blr", "car"], ["tn", "car", [[78.21, 12.52], [78.15, 11.66], [78.60, 11.60]]],
+    ["blr", "car"], ["pud", "car", [[78.21, 12.52], [78.79, 12.31], [79.07, 12.23], [79.42, 12.25], [79.65, 12.23]]],
+    ["blr", "car"], ["goa", "car"], ["atq", "car"], ["blr", "car"],
+    ["luh", "plane"], ["ixc", "car"], ["blr", "plane"]
+  ]
+}
