@@ -1,0 +1,16 @@
+{
+  "countries": { "IN": "India", "VN": "Vietnam" },
+  "places": {
+    "bho": {"name": "Bhopal", "country": "IN", "lat": 23.26, "lon": 77.41},
+    "del": {"name": "Delhi", "country": "IN", "lat": 28.61, "lon": 77.21},
+    "han": {"name": "Hanoi", "country": "VN", "lat": 21.03, "lon": 105.85},
+    "pqc": {"name": "Phu Quoc Island", "country": "VN", "lat": 10.22, "lon": 103.96},
+    "hyd": {"name": "Hyderabad", "country": "IN", "lat": 17.39, "lon": 78.49},
+    "blr": {"name": "Bengaluru", "country": "IN", "lat": 12.97, "lon": 77.59},
+    "goa": {"name": "Goa", "country": "IN", "lat": 15.49, "lon": 73.83}
+  },
+  "start": "bho",
+  "legs": [
+    ["del", "plane"], ["han", "plane"], ["pqc", "plane"], ["bho", "plane"], ["hyd", "plane"], ["bho", "plane"], ["blr", "plane"], ["bho", "plane"], ["goa", "plane"], ["bho", "plane"]
+  ]
+}
