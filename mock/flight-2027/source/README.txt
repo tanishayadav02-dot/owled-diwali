@@ -1,0 +1,1 @@
+The cabin and the air host are our own Blender renders. The host uses CC0 (free for any use) MakeHuman models from the npm package ara3d-data and the PyPI package anny; those files are not stored here.
