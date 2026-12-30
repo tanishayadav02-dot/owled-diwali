@@ -104,6 +104,9 @@ dl .w{grid-column:1/-1}
 #tip span span,.crew span span{display:block;font-size:17px;line-height:1.28;text-wrap:pretty}#tip{text-shadow:0 1px 8px #000c,0 0 2px #000a}#tip b,.crew b{font-weight:500;color:var(--gold);font-size:15px}
 .crew{display:flex;align-items:center;gap:18px;text-align:left;margin:30px clamp(16px,4vw,48px) 4px;padding:16px 0;border-block:1px solid #ffffff24;width:calc(100% - 2*clamp(16px,4vw,48px));color:var(--cream)}.crew .av{width:92px;height:92px}.crew span span{font-size:19px;max-width:34em}.crew u{text-underline-offset:4px;font-size:16px;color:var(--soft);display:inline-block;margin-top:6px}
 #hunt{position:absolute;left:16px;bottom:16px;min-height:48px;font-size:16px;color:var(--cream);text-shadow:0 1px 8px #000,0 0 3px #000;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+/* the founder's note: small, below the screen on a phone and beside the window on a laptop */
+#note{position:absolute;padding:14px 18px 6px;border-radius:12px;color:var(--ink);background:radial-gradient(120% 120% at 20% 0,#fffaf0,var(--paper) 60%,#eadcc8);border-top:3px solid #d9a95c;box-shadow:0 18px 44px #000a;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.3,1),visibility .45s;opacity:0;visibility:hidden;transform:translateY(26px)}#note.on{opacity:1;visibility:visible;transform:none}
+#note p{font-size:16px;line-height:1.35;text-wrap:pretty}#note div{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px}#note b{font:500 19px/1.1 'Bodoni Moda',Didot,serif;font-variation-settings:'opsz' 26;letter-spacing:-.01em;display:block}#note small{font-size:13px;color:#6a4a45}#note .lnk{color:#8d0a23}
 /* the surprises */
 #hits #page{left:0;top:0;width:240px;height:90px;border-radius:0;transform-origin:0 0;background:repeating-linear-gradient(#0000 0 7px,#3c34281f 7px 8px),linear-gradient(#f3ead6,#cdbd9f);box-shadow:0 -3px 10px #0006;overflow:hidden;filter:brightness(.72)}#page svg{position:absolute;left:14%;top:12px;width:72%}#page:hover{filter:none}
 #owl i{position:absolute;border-radius:50%;background:#9c0f24}#owl i:after{content:"";position:absolute;inset:26%;border-radius:50%;background:#e9d3c6;transform:translate(calc(var(--ex,0)*50%),calc(var(--ey,0)*50%));transition:transform .18s}#owl.wink i:last-child{transform:scaleY(.12)}#owl i{transition:transform .12s}
@@ -151,6 +154,7 @@ dl .w{grid-column:1/-1}
  </div>
  <div id="cap" aria-live="polite" hidden><b></b><span></span></div>
  <button id="tip" type="button"></button>
+ <aside id="note" aria-label="A note from our founder"></aside>
  <button id="hunt" type="button" hidden></button>
  <button id="mid" type="button" hidden>Skip to midnight</button>
  <div id="show"></div>
@@ -201,6 +205,8 @@ const FACTS=[['Owled is one of the biggest influencer marketing agencies around.
 ['Every ad in the IPL had adults in it. So for StockGro, we cast children.','StockGro']];
 /* the card behind the owl on the headrest */
 const ABOUT={head:'We are Owled.',line:'We make campaigns, films, shows and creator work that people choose to watch. You are flying with some of it.',nums:[['100M+','views on GoKwik x Aman Gupta'],['70M+','views on the Everlite film'],['22.4M','views on the Wispr Flow launch']]};
+/* the small note that pops up once you are in your seat */
+const NOTE={text:n=>`Hey ${n}, thank you for being a part of our journey. You trusted us with your ideas, even the mad ones. None of this flies without you.`,from:'Ayush Wadhwa',role:'Founder, Owled'};
 /* the five surprises in the cabin, and the hint for each */
 const EGGS={glass:'Have a sip of your drink.',window:'Tap the window. Something is flying past.',paper:'Someone left a newspaper in the seat pocket.',light:'Try the light.',owl:'The owl on the headrest is watching you.'};
 
@@ -258,6 +264,7 @@ const layout=()=>{const r=$('#stage').getBoundingClientRect();W=r.width;H=r.heig
  {const a=pt([Math.min(...G.glass.map(p=>p[0])),Math.min(...G.glass.map(p=>p[1]))]),b=pt([Math.max(...G.glass.map(p=>p[0])),Math.max(...G.glass.map(p=>p[1]))]);set('#sip',{left:a[0],top:a[1],width:b[0]-a[0],height:b[1]-a[1],borderRadius:'14px'})}
  $('#page').style.transform=quad(240,90,G.page.map(pt));{const[a,b,r]=G.owl,p=pt(a),s=pt(b),e=r*iw,m=14;set('#owl',{left:p[0]-e-m,top:Math.min(p[1],s[1])-e-m,width:s[0]-p[0]+2*e+2*m,height:Math.abs(p[1]-s[1])+2*e+2*m});$$('#owl i').forEach((n,i)=>{const c=i?s:p;Object.assign(n.style,{width:2*e+'px',height:2*e+'px',left:c[0]-p[0]+m+'px',top:c[1]-Math.min(p[1],s[1])+m+'px'})})}
  set('#tip',k==='l'?{left:W*.03,width:Math.max(250,x0-W*.05),top:H*.1}:{left:16,width:W-32,top:42});
+ set('#note',k==='l'?{left:W*.03,width:Math.max(250,x0-W*.05),bottom:78}:{left:16,width:W-32,bottom:74});
  set('#cap',k==='l'?{left:W*.03,width:Math.max(260,x0-W*.06),top:H*.1}:{left:18,width:W-36,top:46})};
 /* maps a flat w×h box onto four corners, so the live screen sits in the seat in true perspective */
 const quad=(w,h,p)=>{const[[a,b],[c,d],[e,f],[i,j]]=p,x1=c-e,x2=i-e,x3=a-c+e-i,y1=d-f,y2=j-f,y3=b-d+f-j,n=x1*y2-x2*y1,g=(x3*y2-x2*y3)/n,k=(x1*y3-x3*y1)/n;return`matrix3d(${[(c-a+g*c)/w,(d-b+g*d)/w,0,g/w,(i-a+k*i)/h,(j-b+k*j)/h,0,k/h,0,0,1,0,a,b,0,1].map(v=>v.toFixed(8)).join()})`};
@@ -285,7 +292,7 @@ const paintFx=()=>{x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.globalComp
 
 /* ── the drink ── */
 let lvl=1;
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pop').hidden)shut();else if(showing)eggEnd();else if(hosting)hostOff();else if(leanTo)sitBack()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#pop').hidden)shut();else if(showing)eggEnd();else if($('#note').classList.contains('on')&&!leanTo)$('#nc').click();else if(hosting)hostOff();else if(leanTo)sitBack()});
 
 /* ── seat screen ── */
 const TONE=[['#8f1029','#3d0713'],['#1f2f55','#0c1228'],['#7a4a16','#33190a'],['#53204a','#1f0a1e'],['#1d4a49','#0a1e22']];
@@ -315,7 +322,10 @@ const crew=n=>`<button class="crew" type="button" data-f="${n}">${AV}<span><b>By
 const openFact=n=>{const[,c,k]=FACTS[n],i=find(c,k);if(i>=0)return pop(i);if(mode!=='cruise')return;if(!leanTo)leanIn();const at=ROWS.findIndex(r=>r[0]===c);requestAnimationFrame(()=>{const l=$('#roll');l.scrollTop+=$('#row'+at).getBoundingClientRect().top-l.getBoundingClientRect().top-62})};
 const leanIn=()=>{if(mode!=='cruise'||hosting)return;ife();leanTo=1;chips(0);tick()},sitBack=()=>{leanTo=0;shut();if(mode==='cruise')chips(1)};
 /* the two buttons over the cabin and the crew's note come and go together */
-const chips=on=>{$('#mid').hidden=$('#hunt').hidden=!on;if(!on)tipOff()};
+const chips=on=>{$('#mid').hidden=$('#hunt').hidden=!on;if(on)noteOn();else{tipOff();noteOff()}};
+/* the founder's note stays until it is closed. If they tap away too soon to have read it, it comes back when they do */
+let noteRead=false,noteAt=0;const noteOff=()=>{if($('#note').classList.contains('on')&&clock-noteAt>7)noteRead=true;$('#note').classList.remove('on')};
+const noteOn=()=>{if(noteRead||$('#note').classList.contains('on'))return;noteAt=clock;$('#note').innerHTML=`<p>${NOTE.text(esc(name()))}</p><div><span><b>${NOTE.from}</b><small>${NOTE.role}</small></span><button class="lnk" type="button" id="nc">Close</button></div>`;$('#note').classList.add('on');$('#nc').onclick=()=>{noteRead=true;noteOff();tick()}};
 $('#ui').onclick=leanIn;
 const watch=v=>{v.muted=mute;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});duck(1)};
 
@@ -326,7 +336,7 @@ const hostOn=()=>{if(hosting||mode!=='cruise')return;ding(0);chips(0);$('#cap').
 const hostOff=()=>{if(!hosting)return;hosting=0;$('#host').classList.remove('on');if(mode==='cruise')chips(1)};
 /* the small note: she talks beside the screen, a new fact every ten seconds. It covers nothing */
 let tipT=0,tipping=0;const tipOff=()=>{tipT=0;if(!hosting)tipping=0;$('#tip').classList.remove('on')};
-const stepTip=dt=>{if(mode!=='cruise'||leanTo||hosting||showing||sayT>0||!$('#pop').hidden)return;tipT+=dt;if(!tipping&&tipT>1){const k=fi++%FACTS.length;$('#tip').innerHTML=AV+`<span><b>By the way, did you know?</b><span>${FACTS[k][0]}</span></span>`;$('#tip').onclick=()=>openFact(k);$('#tip').classList.add('on');tipping=1;face='';ht=0;tipT=0;ding(0)}else if(tipping&&tipT>10)tipOff()};
+const stepTip=dt=>{if(mode!=='cruise'||leanTo||hosting||showing||sayT>0||!$('#pop').hidden||$('#note').classList.contains('on'))return;tipT+=dt;if(!tipping&&tipT>1){const k=fi++%FACTS.length;$('#tip').innerHTML=AV+`<span><b>By the way, did you know?</b><span>${FACTS[k][0]}</span></span>`;$('#tip').onclick=()=>openFact(k);$('#tip').classList.add('on');tipping=1;face='';ht=0;tipT=0;ding(0)}else if(tipping&&tipT>10)tipOff()};
 const stepHost=dt=>{if(tipping&&!hosting){ht+=dt;const b=ht%3.4;hostImg(ht>.4&&ht<3.6?['talk1','smile','talk2','talk1','talk2','smile','talk1'][Math.floor(ht*7.5)%7]:b>3.25?'blink':'smile')}if(!hosting)return;ht+=dt;const b=ht%3.400;hostImg(ht>.5&&ht<hosting?['talk1','smile','talk2','talk1','talk2','smile','talk1'][Math.floor(ht*7.5)%7]:b>3.250?'blink':'smile')};
 
 /* ── things to touch ── */
@@ -381,7 +391,7 @@ const arrive=skip=>{mode='land';t=0;T27=0;fw=[];for(const s of['#cabin','#tv','#
   hosting=0;$('#host').classList.remove('on');
   $('#hero').innerHTML=`<h1>${WELCOME.head(esc(name()))}</h1><h2>${WELCOME.sub}</h2><div class="ask"><p>${WELCOME.ask}</p>${BRIEF_LINK?`<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="${esc(BRIEF_LINK)}">${WELCOME.button}</a>`:`<button class="btn" id="idea" type="button">${WELCOME.button}</button>`}<p class="note" role="status"></p></div>`;chord();
   if(!BRIEF_LINK)$('#idea').onclick=()=>$('.note').textContent='Mock: this will open a WhatsApp chat with us.'};line(skip?9:0)};
-const reset=()=>{lt.forEach(clearTimeout);mode='pass';t=step=T27=run=told=hosting=0;got.clear();huntText();showing='';then=null;$('#show').className='';$('#host').classList.remove('on');$('#ife').classList.remove('on');$('#lids').classList.remove('shut');fw=[];lvl=1;looks();zoom=zTo=1;lean=leanTo=0;if(lit)$('#lamp').click();rateZ=1.500;rate=.6;Object.assign(TO,{alt:0,day:0,fog:0,cov:.1,spd:.35});Object.assign(S,{alt:0,day:0,fog:0,cov:.1,roll:0});$('#land').hidden=$('#mute').hidden=true;$('#land').innerHTML='';$('#big').innerHTML='';$('#gate').hidden=false;$('#gate').classList.remove('off');$('#stub').classList.remove('go');$('#stub').style.transform='';setBl(0)};
+const reset=()=>{lt.forEach(clearTimeout);mode='pass';t=step=T27=run=told=hosting=0;got.clear();noteRead=false;$('#note').classList.remove('on');huntText();showing='';then=null;$('#show').className='';$('#host').classList.remove('on');$('#ife').classList.remove('on');$('#lids').classList.remove('shut');fw=[];lvl=1;looks();zoom=zTo=1;lean=leanTo=0;if(lit)$('#lamp').click();rateZ=1.500;rate=.6;Object.assign(TO,{alt:0,day:0,fog:0,cov:.1,spd:.35});Object.assign(S,{alt:0,day:0,fog:0,cov:.1,roll:0});$('#land').hidden=$('#mute').hidden=true;$('#land').innerHTML='';$('#big').innerHTML='';$('#gate').hidden=false;$('#gate').classList.remove('off');$('#stub').classList.remove('go');$('#stub').style.transform='';setBl(0)};
 $('#land').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pop(+b.dataset.i)});
 const info=w=>{const n=INFO[w[1]]||[];return{line:w[4]||n[0]||'',num:w[5]||n[1]||'',of:w[6]||n[2]||'',href:w[7]||''}};
 const pop=(i,top='')=>{const w=WORK[i],f=info(w),l=ALL,site=/instagram/.test(f.href)?'Instagram':/youtu/.test(f.href)?'YouTube':'Vimeo';
