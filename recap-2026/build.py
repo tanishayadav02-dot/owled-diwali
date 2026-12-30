@@ -1,26 +1,29 @@
 """python build.py --clips DIR --vhs DIR --fonts DIR --work DIR --audio FILE --out recap.mp4
-VHS opening (vhs_scene.py frames, every 2nd) + 53 shots on the reference's cut points + one credits scroll + end card."""
+VHS opening (vhs_scene.py frames, every 2nd) + 53 shots (video or stills, HDR or rotated) on the reference's cut points + one credits scroll + end card."""
 import argparse, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from shots import SHOTS, CUTS, END
 ap = argparse.ArgumentParser()
-for k in 'clips vhs fonts work audio out cuts'.split(): ap.add_argument('--' + k)
+for k in 'clips vhs fonts work audio out'.split(): ap.add_argument('--' + k)
 a = ap.parse_args(); W = a.work; os.makedirs(W, exist_ok=True); here = os.path.dirname(os.path.abspath(__file__))
 def ff(*x): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *map(str, x)], check=True)
 ENC = ['-an', '-r', 30, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 15, '-pix_fmt', 'yuv420p']
 fr = [round(c * 30) for c in CUTS] + []
-def start(clip, t, d):
-    """nearest start to t whose window has no cut inside it"""
-    cuts = [float(x) for x in open(f'{a.cuts}/{clip}.webm.txt')] if a.cuts else []
-    for k in range(60):
-        for s in ((k * .05), -(k * .05)):
-            if t + s >= 0 and not any(t + s - .07 < c < t + s + d + .07 for c in cuts): return round(t + s, 2)
-    print('no clean window', clip, t); return t
+HLG = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
+def find(c): return next(f'{a.clips}/{c}{e}' for e in ('.mp4', '.MOV', '.MP4', '.webm', '.jpg', '.png') if os.path.exists(f'{a.clips}/{c}{e}'))
 def shot(i):
-    c, t, *r = SHOTS[i]; cx, cy, h = (r + [.5, .5, 1][len(r):]); n = (fr[i + 1] - fr[i]); src = f'{a.clips}/{c}.webm'
-    sw, sh = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src]).decode().strip().split(',')[:2])
-    ch = sh * h; cw = min(sw, ch * 9 / 16); ch = cw * 16 / 9; x = min(max(cx * sw - cw / 2, 0), sw - cw); y = min(max(cy * sh - ch / 2, 0), sh - ch)
-    ff('-ss', start(c, t, n / 30), '-i', src, '-vf', f'fps=30,crop={cw:.0f}:{ch:.0f}:{x:.0f}:{y:.0f},scale=1080:1920:flags=lanczos,unsharp=5:5:.5,setsar=1,eq=contrast=1.04:saturation=.94:brightness=-.02', '-frames:v', n, *ENC, f'{W}/s{i:02d}.mp4')
+    c, t, date, *r = SHOTS[i]; cx, cy, h = (r + [.5, .5, 1][len(r):]); n = fr[i + 1] - fr[i]; src = find(c); still = src[-3:] in ('jpg', 'png')
+    # expressions, not numbers: ffmpeg has already applied the phone's rotation when crop runs
+    crop = f"crop='min(iw,ih*{h}*9/16)':'min(ih*{h},iw*16/9)':'min(max({cx}*iw-ow/2,0),iw-ow)':'min(max({cy}*ih-oh/2,0),ih-oh)'"
+    look = 'unsharp=5:5:.5,setsar=1,eq=contrast=1.04:saturation=.98:brightness=-.015'
+    if still:
+        vf = f"{crop},scale=2160:3840:flags=lanczos,zoompan=z='1+.004*on':d={n}:s=1080x1920:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':fps=30,{look}"; pre = ['-i', src]
+    else:
+        tr = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', src]).decode()
+        vf = f"fps=30,{crop},{HLG if 'b67' in tr else ''}scale=1080:1920:flags=lanczos,{look}"; pre = ['-ss', t, '-i', src]
+    y = 1330
+    for k, s in enumerate(date.split()): vf += f",drawtext=fontfile={a.fonts}/vcr.ttf:text='{s}':fontsize=62:fontcolor=0xfff3e2:shadowcolor=black@.8:shadowx=3:shadowy=3:x=52:y={y + k * 54}"
+    ff(*pre, '-vf', vf, '-frames:v', n, *ENC, f'{W}/s{i:02d}.mp4')
 assert len(SHOTS) >= len(CUTS) - 1, (len(SHOTS), len(CUTS))
 SN = len(CUTS) - 1
 with ThreadPoolExecutor(2) as ex: list(ex.map(shot, range(SN)))

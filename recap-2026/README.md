@@ -1,26 +1,26 @@
 # OWLED · 2026 RECAP (Instagram reel)
 
-32 seconds, 1080×1920. An owl wing loads a VHS tape marked "2026 RECAP" and presses play. The year then runs as 53 half-second clips of Owled's own work, under one film-credits scroll.
+32 seconds, 1080×1920. An owl wing loads a VHS tape marked "2026 RECAP" and presses play. The year then runs in date order as 53 half-second moments from the team's own camera rolls, under one film-credits scroll: a bare floor in June, the office opening in July, golgappas, Onam, Halloween, Diwali, the villa shoot, Secret Santa, and the team under the owl.
 
 ## What we took from the reference
 
 | Reference | Ours |
 |---|---|
 | 0–5.2s: a hand loads a "2026 RECAP" tape and presses PLAY | Same beat, but Owled's crimson owl wing does it, on an OWLED-branded deck |
-| 5.2–30.2s: a cut about every 0.47s, on the beat (~127 BPM) | Same cut points, 53 shots from 29 pieces of client work |
+| 5.2–30.2s: a cut about every 0.47s, on the beat (~127 BPM) | Same cut points, 53 team moments, each with a camcorder date stamp taken from the file's own date |
 | One continuous credits scroll, small white type | Same, larger for phones, in Owled's cream and marigold |
 | Generic life credits ("Hope on hard days") | Agency credits: real 2026 numbers plus jokes every client and creative will recognise |
-| Ends on a sunset | Confetti, then an OWLED end card |
+| Ends on a sunset | The team laughing under the owl, then an OWLED end card |
 
 ## The credits
 
-**2026 RECAP** A year we stayed up for · **STARRING** 120+ brands / 200+ creative minds / One very busy owl · **PRODUCED BY** Origin / OWLED Films / HOOC / Snoball · **WRITTEN BY** Briefs that said "make it viral" · **DIRECTED BY** "Just one small change" · **EDITED BY** 1,100 videos a month and final_final_v9.mp4 · **SHOT ON LOCATION** Behind 100+ autos in Bengaluru traffic · **ORIGINAL SOUNDTRACK** "Quick call?" on loop · **INTRODUCING** The Creative Cult as our first acquisition · **BOX OFFICE** 500M+ VIEWS · **SPECIAL THANKS** To the brands who said yes to the weird one / To the creators who said "one more take" / To the team who never said good night · **NOTE** No owls slept during the making of this year · **NEXT CHAPTER** See you in 2027
+**2026 RECAP** A year we stayed up for · **STARRING** 200+ creative minds / One very busy owl / and a guest cat · **PRODUCED BY** Origin / OWLED Films / HOOC / Snoball · **WRITTEN BY** Briefs that said "make it viral" · **DIRECTED BY** "Just one small change" · **EDITED BY** 1,100 videos a month and final_final_v9.mp4 · **SHOT ON LOCATION** One bare floor in June / One very full office by July · **CATERING** Golgappas, birthday cake and one new coffee machine · **INTRODUCING** The Creative Cult as our first acquisition · **BOX OFFICE** 500M+ VIEWS · **SPECIAL THANKS** To 120+ brands who said yes to the weird one / To the creators who said "one more take" / To the team who never said good night · **NOTE** No owls slept during the making of this year · **NEXT CHAPTER** See you in 2027
 
 ## Caption
 
 > Roll credits on 2026. 🦉📼
 >
-> 120+ brands. 1,100 videos a month. 500M+ views. One owl that still hasn't slept.
+> June: a bare floor. July: a full house. Then golgappas, a flower carpet, one guest cat and 1,100 videos a month.
 >
 > To everyone who trusted us with a brief, a camera or a 2 am "quick call?": these credits are yours.
 >
@@ -33,7 +33,7 @@ Shorter option: *Be kind, rewind. 2026, produced by all of you.*
 | Line | Source |
 |---|---|
 | 500M+ views, 1,100 videos a month, 120+ brands, 200+ creative minds, 4 divisions | `data/site.js` on diwali.owledmedia.com |
-| 100+ branded autos, Bengaluru | Campaign India and MxMIndia on the Wispr Flow launch (search summaries) |
+| Bare floor in June, office open in July, golgappas, cake, coffee machine, cat | The Drive folder "Website Content": clips dated 18 June, 17 July, 14 and 20 August, 14 October, 7 August |
 | The Creative Cult, first acquisition | Marketing Mind and BuzzInContent, September 2026 (search summaries) |
 | Origin, HOOC, Snoball, OWLED Films | The Diwali site's stalls, and Ayush Wadhwa's LinkedIn (search summary) |
 
@@ -41,10 +41,13 @@ Shorter option: *Be kind, rewind. 2026, produced by all of you.*
 
 - [ ] **Music.** The draft uses the reference video's audio as a temp track. Pick the final track inside Instagram, then nudge the cuts to it.
 - [ ] **Numbers.** Tracxn lists 140 people (30 Nov 2026) and the site says 200+. The site gives no period for 500M+ views; a job listing says "every month".
-- [ ] **People and brands.** The cut shows MS Dhoni, Rashmika Mandanna and her Manyavar co-star, King, Parul Gulati, Wamiqa Gabbi and The Rebel Kid, plus children at the Hero Cycles event. Clear their use in an Owled promo, not only in the original campaign.
-- [ ] **Masters.** Shots come from 720p web files. Replace them with the masters, especially the 16:9 films, which are cropped hard.
+- [ ] **The team.** These are colleagues, the site crew and the golgappa vendor, not paid faces. Ask before posting, above all the close-ups. The ribbon-cutting shot is cropped to leave out the child in it.
+- [ ] **The 30 November shoot.** The crew, a monitor and the set are visible. Check that the campaign is out or that the client is fine with it.
+- [ ] **Small things on screen.** A whiteboard behind the laughing shot (19 October), a phone screen (21 September) and a brand mascot (5 September).
 
-Left out on purpose: the "Bologe Toh Tum Dikhoge" film (trade press credits it to Move Over), the clips built on politicians, and the F1 broadcast footage.
+Not reviewed: 68 larger clips (about 12 GB) and 33 camera originals (58 GB). Google's download quota on the shared folder stopped them. They include the 2 December event and all the CAM.A and C20xx footage.
+
+Left out on purpose: the rangoli with a swastika (easily misread outside India), beer and pizza boxes, a private handwritten card, and close-ups of the shoot's talent.
 
 ## Rebuild
 
@@ -55,6 +58,7 @@ python vhs_scene.py --fonts FONTS --out VHS --frames 0-156 --step 2 --res 540 --
 python build.py --clips CLIPS --vhs VHS --fonts FONTS --work WORK --audio TRACK --out recap.mp4
 ```
 
-- `CLIPS`: `https://assets.owledmedia.com/diwali-2k26/work/<id>.webm`
+- `CLIPS`: the Drive folder's files in one directory (mp4, mov, jpg). Convert the two `.heic` stills to `<name>.conv.png`
 - `FONTS`: Google Fonts saved as `Geist.ttf`, `Anton.ttf`, `marker.ttf` (Permanent Marker), `vcr.ttf` (VT323)
-- `--cuts DIR` (optional): scene-cut times per clip as `<id>.webm.txt`, so no shot straddles a cut in the source
+
+The first draft, cut from client work instead, is `shots.py` in commit 63aa3f2.

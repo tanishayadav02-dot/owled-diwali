@@ -1,17 +1,27 @@
-"""Edit list. One line per shot: clip id, start second, then crop: centre x, centre y, height (fractions of the source).
-Clips: https://assets.owledmedia.com/diwali-2k26/work/<id>.webm. Swap a line to swap a shot."""
+"""Edit list, in date order. One line per shot: Drive file name without extension, start second (0 for stills), date stamp,
+then crop: centre x, centre y, height (fractions of the source). Swap a line to swap a shot."""
 SHOTS = [
-  ('hc-hero', 1.0), ('fl-pixxel', 3.6), ('or-senco', 14.0, .5), ('sb-rashmika', 3.9), ('sb-wispr-flow', 20.6, .55, .41, .8),
-  ('sb-wispr-indians', 5.4, .55, .69, .6), ('hc-district', 23.0, .5, .33, .56), ('fl-airbound', 131.0, .45), ('sb-dhoni', 3.8, .5, .53, .6), ('sb-rashmika', 43.4),
-  ('or-hero', 60.7, .62, .5, .8), ('hc-district-fathers', 41.3), ('fl-ringg', 37.9, .38, .44, .58), ('sb-gokwik', 6.9), ('or-senco', 35.8, .47),
-  ('sb-kingfisher', 28.4, .5, .33, .64), ('fl-airbound', 60.3, .55), ('sb-boat', 26.2, .45, .32, .6), ('or-zomato', 56.1, .35, .41, .8), ('sb-dhoni', 12.6, .5, .53, .6),
-  ('fl-zeebu', 36.9, .6, .44, .58), ('hc-district', 44.2, .6, .32, .6), ('fl-wazirx', 5.9, .45), ('or-hero', 43.3, .5, .5, .8), ('sb-wispr-flow', 86.7, .55),
-  ('sb-rvcj', 23.8), ('fl-juspay', 7.1, .5), ('hc-canva', 6.94, .5, .33, .6), ('sb-gokwik', 1.4), ('fl-airbound', 102.8, .7),
-  ('sb-king', 1.47, .5, .3, .58), ('hc-zilo', 75.2, .42, .42, .82), ('or-supermoney', 20.4, .5, .56, .84), ('sb-emergent-series-c', 18.5, .5, .42, .8), ('hc-hero', 10.8),
-  ('sb-wispr-flow', 127.9, .55), ('hc-district-fathers', 17.7, .5, .36, .66), ('or-senco', 7.8, .5), ('hc-allen', 15.1), ('fl-pixxel', 66.2, .5, .41, .8),
-  ('sb-boat', 59.6, .56, .41, .5), ('sb-rashmika', 90.7), ('or-hero', 31.8, .42, .5, .8), ('sb-wamiqa', .46, .5, .33, .64), ('hc-kivi', 2.8, .5, .36, .66),
-  ('sb-emergent-100m-arr', 49.4, .5), ('sb-gokwik', 26.1), ('hc-district', 63.5), ('fl-ringg', 68.2, .5, .44, .58), ('hc-hero', 12.5),
-  ('sb-rashmika', 82.8, .33), ('or-hero', 54.9, .5, .5, .8), ('sb-wispr-flow', 160.9, .5, .41, .8),
+  # June: a bare floor, and the old office
+  ('20260618_150725', 8.3, 'JUN 18'), ('20260618_150301', 1, 'JUN 18', .5, .5, .85), ('20260618_150444', 1.5, 'JUN 18', .5, .6, .65), ('20260618_150340', .7, 'JUN 18', .5, .6, .75),
+  ('20260618_151235', 1.2, 'JUN 18', .5, .55, .7), ('20260619_165446', 4, 'JUN 19', .5, .5, .85), ('20260629_191353', 3.1, 'JUN 29', .5, .55, .9),
+  # July: the last days there, then the new office opens
+  ('20260702_153142', 1.1, 'JUL 02'), ('InShot_1783416353765', 0, 'JUL 07'), ('InShot_1783417250719', 0, 'JUL 07'), ('InShot_1783416649403', 0, 'JUL 07'),
+  ('20260708_222359', 3.0, 'JUL 08', .5, .5, .9), ('20260708_203910', 3.4, 'JUL 08'), ('20260717_083542.conv', 0, 'JUL 17', .5, .42, .8), ('20260717_113936', 5.6, 'JUL 17', .3, .61, .57),
+  ('20260717_122734', 3.9, 'JUL 17'), ('20260717_122749', 5.1, 'JUL 17', .35), ('20260724_154133', 6.3, 'JUL 24'), ('20260731_134006.conv', 0, 'JUL 31'),
+  # August
+  ('IMG-20260807-WA0009', 0, 'AUG 07', .5, .45, .9), ('20260814_180036', 3.9, 'AUG 14'), ('20260814_175939', 4.6, 'AUG 14'), ('VID_20260820_064656_884_bsl', 4.3, 'AUG 20', .5, .7, .58),
+  # September: Onam
+  ('20260904_181906', 4.8, 'SEP 04'), ('20260904_182132', 4.9, 'SEP 04'), ('20260904_184528', 1.8, 'SEP 04'), ('20260904_184233', 3.3, 'SEP 04'),
+  ('IMG_2392', 0, 'SEP 04'), ('20260905_131022', 2.2, 'SEP 05'), ('20260910_182622', 0, 'SEP 10', .5, .5, .9), ('20260921_165700', 2.7, 'SEP 21'),
+  # October: cake and Halloween
+  ('VID-20261014-WA0007', 10.9, 'OCT 14'), ('VID-20261019-WA0005', 8.0, 'OCT 19', .5, .62, .75), ('20261023_182422', 4.5, 'OCT 23'),
+  ('20261029_184304', 5.5, 'OCT 29'), ('20261029_194816', 4.4, 'OCT 29', .5, .5, .7), ('20261029_190139', 2.3, 'OCT 29'),
+  # November: Diwali, then the villa shoot
+  ('VID-20261105-WA0045', 1.2, 'NOV 05'), ('IMG-20261105-WA0046', 0, 'NOV 05'), ('20261130_073311', 7.2, 'NOV 30'), ('20261130_111559', 2.5, 'NOV 30', .4),
+  ('20261130_072335', 9.3, 'NOV 30', .45), ('20261130_113951', .8, 'NOV 30', .47), ('20261130_074711', 5.3, 'NOV 30'), ('20261130_132400', 16.1, 'NOV 30', .45),
+  # December: Secret Santa and the studio
+  ('IMG_6647', 1.2, 'DEC 18'), ('IMG_6649', 1.1, 'DEC 18', .5, .6, .8), ('IMG_6669', 7.1, 'DEC 18'), ('20261220_125953', .6, 'DEC 20'),
+  ('20261220_163909', 8.9, 'DEC 20'), ('20261221_113816', 1.4, 'DEC 21'), ('IMG_9104', 5.8, 'DEC 24'), ('IMG_9038', 1.2, ''),
 ]
 # cut points measured from the reference video (seconds). shot n runs CUTS[n] → CUTS[n+1]
 CUTS = [5.1667, 5.6333, 6.1, 6.6, 7.1, 7.5667, 7.9667, 8.5, 9, 9.4667, 9.9333, 10.4, 10.9, 11.3333, 11.8333, 12.3, 12.7333, 13.2333, 13.7, 14.1667,
